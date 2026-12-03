@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise 🎀</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ display:flex;align-items:center;justify-content:center;
+ font-family:'Trebuchet MS',sans-serif;
+ background:linear-gradient(135deg,#ffd6e7,#e6d5ff,#d5eaff);
+ color:#713e72;text-align:center;padding:20px;
+}
+.card{
+ width:100%;max-width:390px;
+ min-height:350px;padding:35px 24px;
+ background:#ffffffd9;border-radius:28px;
+ box-shadow:0 12px 40px #a65caa33;
+ display:flex;flex-direction:column;
+ justify-content:center;align-items:center;
+ animation:pop .5s ease;
+}
+@keyframes pop{
+ from{opacity:0;transform:scale(.9)}
+ to{opacity:1;transform:scale(1)}
+}
+.emoji{font-size:55px;margin-bottom:15px}
+h1{font-size:27px;color:#d65d9d}
+p{font-size:17px;line-height:1.7}
+button{
+ border:0;padding:13px 25px;border-radius:30px;
+ background:linear-gradient(90deg,#f17ab1,#a77bea);
+ color:white;font-size:16px;font-weight:bold;
+ cursor:pointer;margin-top:20px;
+}
+button:active{transform:scale(.95)}
+.small{font-size:12px;color:#a27caa;margin-top:25px}
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+ <div class="emoji">🎀</div>
+ <h1>Hey Nushu!</h1>
+ <p>হ্যাঁ হ্যাঁ, তোমাকেই বলছি! 😌<br>
+ একটু এদিকে আসো তো...</p>
+ <button onclick="nextPage()">আসছ তো! 🙄</button>
+ <div class="small">A little surprise is waiting...</div>
+</div>
+
+<script>
+let page=0;
+
+const pages=[
+ {
+ emoji:"👀",
+ title:"একটু দাঁড়াও!",
+ msg:"এত তাড়াহুড়া কিসের?<br>কোথাও পালাচ্ছো নাকি? 😂",
+ btn:"না তো! 😒"
+ },
+ {
+ emoji:"😂",
+ title:"হাহাহা!",
+ msg:"আচ্ছা শোনো...<br>তোমাকে একটা কথা বলার ছিল!",
+ btn:"কী কথা? বলো! 🤨"
+ },
+ {
+ emoji:"🤫",
+ title:"Secret কথা!",
+ msg:"না না, এখনই বলব না!<br>আরেকটু সামনে আসো...",
+ btn:"উফফ! আচ্ছা 😑"
+ },
+ {
+ emoji:"🦋",
+ title:"আর একটু!",
+ msg:"এতক্ষণে নিশ্চয়ই ভাবছো,<br>আমি আবার কী শুরু করলাম! 🤣",
+ btn:"হ্যাঁ, ঠিক তাই! 😂"
+ },
+ {
+ emoji:"🙈",
+ title:"Almost There!",
+ msg:"আর মাত্র এক পা!<br>এবার কিন্তু সত্যিই একটা Surprise আছে! 💗",
+ btn:"ঠিক আছে, দেখাও! 🎁"
+ },
+ {
+ emoji:"💗",
+ title:"Finally!",
+ msg:"এতগুলো পেজ পার করে এখানে এসেছো!<br>তোমার ধৈর্য আছে বলতে হবে! 😂",
+ btn:"শেষে কী আছে? 👀"
+ },
+ {
+ emoji:"🌸💖",
+ title:"A Little Message For You",
+ msg:"জানো, কিছু মানুষ আছে যারা খুব অল্প সময়ে জীবনে আসে, কিন্তু ধীরে ধীরে অনেক সুন্দর স্মৃতি তৈরি করতে শুরু করে।<br><br>তুমি তাদের মধ্যে একজন। সবসময় হাসিখুশি থেকো, নিজের যত্ন নিও আর তোমার সুন্দর হাসিটা কখনো হারিয়ে ফেলো না।<br><br>তোমার জীবনের প্রতিটা দিন আনন্দে ভরে উঠুক। তুমি সত্যিই একজন সুন্দর মনের মানুষ। 🥰<br><br>Stay Happy, Stay Blessed!<br><h1>Saru</h1> ❤️",
+ btn:"একটা হাসি দাও! 😊"
+ },
+ {
+ emoji:"🥰",
+ title:"Mission Completed!",
+ msg:"এই নাও, এবার হাসো!<br>আর হ্যাঁ, এত সুন্দর একটা Note পাওয়ার জন্য আমাকে কফি অফার করতেই পার, আমি কিন্তু না করব না! 😎❤️",
+ btn:"আবার শুরু থেকে! 🔄"
+ }
+];
+
+function nextPage(){
+ if(page===pages.length-1){
+  page=0;
+ }else{
+  page++;
+ }
+ const p=pages[page];
+ document.getElementById("card").innerHTML=`
+ <div class="emoji">${p.emoji}</div>
+ <h1>${p.title}</h1>
+ <p>${p.msg}</p>
+ <button onclick="nextPage()">${p.btn}</button>
+ <div class="small">Page ${page+1} of ${pages.length}</div>
+ `;
+}
+</script>
+</body>
+</html>
